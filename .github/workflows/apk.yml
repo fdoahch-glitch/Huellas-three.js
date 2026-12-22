@@ -1,0 +1,40 @@
+name: APK
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'LEEME.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: apk
+  cancel-in-progress: false
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: app/package-lock.json }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Proyecto Android
+        working-directory: app
+        run: |
+          pip install pillow
+          npm ci
+          node build-www.mjs "$GITHUB_RUN_NUMBER"
+          npx cap add android
+          python3 preparar-android.py "$GITHUB_RUN_NUMBER"
+      - name: Compilar
+        working-directory: app/android
+        run: ./gradlew assembleDebug --no-daemon
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/android/app/build/outputs/apk/debug/app-debug.apk huellas-vr.apk
+          (cd app/www && zip -qr ../../web.zip .)
+          gh release create "v$GITHUB_RUN_NUMBER" huellas-vr.apk web.zip --latest \
+            --title "Huellas VR 1.0.$GITHUB_RUN_NUMBER" \
+            --notes "Instala huellas-vr.apk. Las siguientes versiones llegan con el botón Actualizar."

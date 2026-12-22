@@ -1,0 +1,8 @@
+{
+  "appId": "cl.atrapacuentos.huellasvr",
+  "appName": "Huellas VR",
+  "webDir": "www",
+  "plugins": {
+    "CapacitorUpdater": { "autoUpdate": false, "statsUrl": "", "resetWhenUpdate": true }
+  }
+}

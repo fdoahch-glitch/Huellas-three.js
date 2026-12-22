@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#1b3d2f">
 <link rel="stylesheet" href="css/style.css?v=39">
 <script src="lib/aframe.min.js"></script>
+<script src="js/actualizar.js"></script>
 <script src="js/main.js?v=39"></script>
 </head>
 <body>
@@ -117,7 +118,7 @@
 
 <script>
 // v36 · caché persistente: la 2.ª visita carga casi al instante y funciona sin internet
-if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
+if ('serviceWorker' in navigator && !(window.Capacitor && Capacitor.isNativePlatform())) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
 </script>
 </body>
 </html>

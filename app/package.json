@@ -1,0 +1,12 @@
+{
+  "name": "huellas-vr-app",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/app": "9.0.3",
+    "@capacitor/core": "9.2.0",
+    "@capgo/capacitor-updater": "9.1.7"
+  },
+  "devDependencies": { "@capacitor/cli": "9.2.0" }
+}
