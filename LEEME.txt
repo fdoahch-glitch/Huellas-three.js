@@ -1,0 +1,166 @@
+HUELLAS VR · dinosaurios chilenos en realidad virtual
+
+CÓMO SUBIRLO A atrapacuentos.cl
+1. Descomprime este zip.
+2. Sube TODA la carpeta (index.html, css, js, lib, models y .htaccess) a atrapacuentos.cl/huellas-vr
+   (con el administrador de archivos del hosting o FTP, igual que la página AR).
+3. Abre atrapacuentos.cl/huellas-vr en el celular y crea el QR con esa dirección.
+   Debe abrirse con https:// (los sensores del celular lo exigen).
+
+CÓMO SE USA
+- "Explorar": arrastra para mirar, toca el suelo para caminar, toca un dinosaurio para ver su ficha.
+- "Usar con visor": pone el celular en horizontal con pantalla dividida para el casco.
+  Mirar un punto del suelo ~1,5 segundos = caminar hasta allí. Mirar un dinosaurio = ver su nombre.
+  Para salir del modo visor: tocar 3 veces la pantalla.
+
+CÓMO CAMBIAR COSAS (js/main.js, lista DINOS al inicio)
+- text: la ficha de cada dinosaurio (hoy es un texto genérico del libro).
+- length: tamaño en el mundo, en metros.
+- angle / dist: dónde está cada uno respecto al punto de inicio.
+- flip: ponlo en true/false si un dinosaurio camina de espaldas.
+
+MUNDOS
+- atrapacuentos.cl/huellas-vr                    → Valle de Huellas (los 5 dinosaurios)
+- atrapacuentos.cl/huellas-vr/?mundo=patagonia   → Patagonia: delta de río con Stegouros y Gonkoken
+- atrapacuentos.cl/huellas-vr/?mundo=aysen       → Jurásico: río trenzado de Aysén con Chilesaurus
+- atrapacuentos.cl/huellas-vr/?mundo=arackar      → Atacama: valle húmedo con Arackar
+- atrapacuentos.cl/huellas-vr/?mundo=atacamatitan  → Atacama: río y cerros rojos con Atacamatitan (versión anterior)
+- atrapacuentos.cl/huellas-vr/?mundo=atacama3d     → MUNDO 1 NUEVO: Atacamatitan sobre maqueta 3D real (suelo caminable, texturas reales)
+- atrapacuentos.cl/huellas-vr/?mundo=valle3d       → Valle de los 5 dinosaurios sobre maqueta 3D (PRUEBA, se ve más débil)
+  (puedes hacer un QR distinto para cada mundo; en la pantalla de carga también aparece un enlace al otro mundo)
+
+PARA AGREGAR O EDITAR UN MUNDO: js/main.js, lista WORLDS (ríos, lagunas, cerros, plantas, colores del cielo y la niebla).
+
+
+NUEVO: ?mundo=atacama360  -> Mundo 1 con tu panorama 360 de Gemini (el recomendado para probar).
+
+Mundo 1 (atacama360): manada de 5 Atacamatitan (adultos y crias) que pastan, trotan y van a beber al rio.
+
+
+== v6: portada + 4 mundos ==
+- index.html (sin parámetro) = PORTADA: logo + foto con los 5 dinosaurios. Mira uno 3 s (o tócalo) y entra a su mundo.
+- Mundos: ?mundo=atacamatitan | arackar | patagonia (Gonkoken+Stegouros) | aysen (Chilesaurus)
+- Visor: mirar un lugar del suelo 5 s (círculo se completa) = caminar allí. Mirar un dinosaurio 2,5 s = ficha.
+  Botón "Volver al inicio" a los pies del jugador (mirar hacia abajo 3 s).
+- Manadas: caminan, corren (las crías más), beben en la laguna y descansan, por turnos.
+- Logo real: pon img/logo.png (PNG con fondo transparente) y reemplaza el texto automáticamente.
+- Paisajes de Arackar, Patagonia y Aysén aún usan fotos ilustradas; se cambiarán por panoramas fotorrealistas 360.
+
+- v8: ajuste automático de rendimiento (si <24 fps quita dinosaurios hasta 10). Añade ?debug=1 a la URL para ver WebGL y FPS.
+
+- v10: panoramas fotorrealistas de Arackar, Patagonia y Aysén (suelo se funde con la foto a 6-22 m).
+
+v11: panorama nuevo Atacamatitan, mundos más grandes (500 m), manada más cerca y dinos curiosos, mirada al suelo 3 s,
+ficha infográfica sobre el dino (se gira hacia ti), sombras, polvo, huellas, río con brillo, nubes en movimiento,
+pterosaurios, botones ☀️ hora (día/atardecer/noche), 🌧 lluvia, 🔊 sonido. Caché: ?v=11.
+v11b: botones 3D ☀️Hora/🌧Lluvia junto a 'Volver' (mirar 3 s), fundido de negro al entrar/salir, ficha más baja.
+v11c: detalle de suelo cercano (piedras/helechos), botón ⚙ calidad (baja/media/alta, auto según el celular; ?q=baja).
+v11d: rayos de luz, polvo flotante, mariposas, helechos con viento (se apagan en calidad baja).
+v11e: suelo más suave y fino, ficha con letra grande, polvo redondo.
+v12: Patagonia en 3D real: terreno con río hundido y orillas, agua real, araucarias, helechos arborescentes y pasto en 3D con texturas sacadas de la foto; la foto queda solo para cielo y cerros lejanos.
+v12b: dinos curiosos se acercan más, ficha grande y nítida delante del jugador (toca para cerrar), más dinos por mundo.
+v13: Atacamatitan (río trenzado), Arackar (laguna turquesa) y Aysén (orilla de lago con playa) en 3D real como Patagonia: terreno con relieve, agua en el suelo, araucarias, helechos arborescentes y pasto con los colores de cada panorama.
+v14: sin montañas de foto. Cielo sacado de cada panorama (solo nubes y azul) y montañas 3D generadas para cada mundo: estratos rojos y ocres en Atacama/Arackar, cerros verdes en Patagonia, cordillera nevada en Aysén, con bruma por distancia.
+v15: área caminable de 60 m (radio 30) con anillo de bosque como borde natural; suelo cercano con texturas reales de Poly Haven (tierra roja con plantas, tierra, hojas, piedras); araucarias adultas/jóvenes y helechos de Tripo optimizados (8-11 mil triángulos); sin pasto (no existía); helechos en matas; manadas más compactas.
+v16: corregido Atacamatitan que caminaba de espaldas (flip). Verificadas las 5 especies caminando de frente.
+v17: 5 mundos distintos según la geología de cada hallazgo (Tolar, Hornitos, Dorotea costa, Dorotea bosque, Toqui); Stegouros y Gonkoken en mundos separados; velocidad de avance igual al paso de la animación (sin correr en el lugar); Stegouros con caminata al derecho; dinos apoyados en el suelo en pendientes; volcanes con humo en Arackar y Chilesaurus; mar abierto en Gonkoken; dinos no se meten dentro del jugador.
+v19: sensores de movimiento: se piden al entrar al visor (iPhone incluido), se comprueba que respondan; si están bloqueados aparece un aviso con los pasos para activarlos, botón Reintentar y opción de seguir con el dedo. Sin sensor la vista ya no queda mirando al suelo.
+
+v20: realismo 1 — tono de color cinematográfico (ACES) y sombras reales del sol que siguen al jugador (calidad media/alta; en baja se mantiene como antes). Mundos y elementos idénticos.
+
+v21: suelos con texturas reales (fotogrametría) y su relieve: tierra de bosque, hojarasca y roca con musgo. Mismos mundos y elementos.
+
+v22: árboles y helechos del bosque cercanos al jugador usan tus modelos reales (araucaria_2 y _helecho, reducidos); los lejanos siguen livianos. Misma cantidad y lugares.
+
+
+== v30: logo de carga ==
+La pantalla de carga de la portada muestra img/logo.png (logo Huellas VR). Al terminar de cargar se funde y aparece la seleccion de dinosaurios (img/home.jpg).
+
+== v31: optimizacion (sin bajar la calidad visual) ==
+- Resolucion: nunca mas de 1920x1080 pixeles reales (tambien en pantallas densas).
+- 60 fps: en pantallas de 120/144 Hz se dibuja a 60 (?fps=0 lo desactiva).
+- Sombras: la sombra del entorno (arboles, rocas, plantas, terreno) se guarda y solo se redibuja al caminar mas de 9 m.
+  Los dinosaurios usan sombra fantasma (ovalo suave que gira con el cuerpo y se aleja del sol). ?shadow=dyn = sombras 100% dinamicas, para comparar.
+- Dinosaurios: modelo completo de cerca, modelo liviano de lejos (misma animacion); animacion a menor frecuencia si estan lejos o a tu espalda. ?lod=0 lo desactiva.
+- Rocas y plantas instanciadas: se dividen en bloques que se descartan fuera de camara; las rocas lejanas usan una version simplificada.
+- En calidad alta ya no se quitan dinosaurios ni resolucion automaticamente (si el equipo no da, usar calidad media).
+- ?debug=1 muestra fps, llamadas de dibujo, miles de triangulos y factor de pixelado.
+
+
+== v32: visor a 720p ==
+- En modo visor la resolucion total baja a 1280x720 (640x720 por ojo), porque el visor dibuja la escena dos veces. El modo normal sigue igual (hasta 1920x1080).
+- Para comparar: ?vr=1080 (como antes), ?vr=900, ?vr=720 (por defecto), ?vr=540. Ejemplo: atrapacuentos.cl/huellas-vr/?mundo=arackar&vr=900
+- ?debug=1 muestra el factor de pixelado (pr) para verificar el cambio.
+
+
+== v33: piel de dinosaurios ==
+- Filtro anisotropico en todas las texturas de dinosaurios (4x baja, 8x media, 16x alta): la piel ya no se desenfoca en angulo.
+- Micro-relieve de escamas (generado por codigo, sin archivos): da relieve, brillo y color de detalle de cerca; se desvanece entre 5 y 24 m. En calidad baja solo color y brillo.
+- Texturas 2K opcionales (4): poner en models/tex2k/ archivos con el nombre del modelo .glb:
+    models/tex2k/atacamatitan_c.jpg   (color)      models/tex2k/atacamatitan_n.jpg  (normal)   models/tex2k/atacamatitan_mr.jpg (metal/rugosidad)
+  Deben tener el MISMO mapa UV que el .glb (exportadas del mismo modelo). Se cargan en segundo plano; si no existen, no pasa nada.
+  Para el modelo liviano el nombre lleva lo_ (lo_atacamatitan_c.jpg). En calidad baja no se usan.
+- Los materiales se comparten entre dinosaurios de la misma especie.
+- ?skin=0 desactiva todo lo de v33 para comparar antes/despues.
+- Resolucion: modo normal hasta 1920x1080, visor 720p (?vr=...). Cuadros: tope de 60 fps en ambos modos.
+
+
+== v34: rendimiento (sin bajar la calidad visual) ==
+CARGA
+- Precalentamiento: en la pantalla de carga ("Preparando gráficos…") se compilan todos los shaders, se suben todas las texturas a la GPU y se dibuja un cuadro con TODO
+  (también lo oculto: modelos livianos, fichas, lluvia). Así no hay tirones al mirar algo por primera vez. Tope 14 s. ?warm=0 lo desactiva.
+- Caché del navegador (.htaccess): modelos, imágenes y librería 30 días, así la segunda visita carga casi al instante.
+MEMORIA
+- Al salir de un mundo se libera explícitamente la GPU (iPhone). Si el navegador restaura la página vieja, se recarga sola.
+- Cada especie de dinosaurio se descarga y procesa UNA sola vez; los demás de la manada son clones (comparten geometría, texturas y materiales).
+NO DIBUJAR LO QUE NO SE VE
+- Dinosaurios fuera de la pantalla no se dibujan y casi no se animan (con margen para que no aparezcan de golpe al girar).
+- Araucarias y helechos cercanos ahora van en bloques con descarte de cámara (antes se dibujaban todos, también los de tu espalda).
+- Bloques fijos ya no recalculan su posición en cada cuadro.
+- VISOR, máscara de esquinas (OPCIONAL, apagada): ?mask=1.1 no dibuja las esquinas que las lentes no dejan ver. Valores más chicos ahorran más pero recortan más
+  (1.0 = círculo del alto del ojo). Pruébalo con tu visor; si se ve un borde negro, sube el número.
+CPU
+- Menos objetos temporales por cuadro (menos pausas del recolector de memoria). Nubes, aves, humo y bruma a 30 Hz (movimiento lento).
+- Lienzo opaco y sin stencil (menos ancho de banda). ?ctx=0 lo desactiva.
+NO APLICADO
+- Compresión de modelos y texturas (Meshopt / KTX2): en este entorno no hay las herramientas ni internet, y A-Frame no trae los decodificadores.
+  En tu computador: gltfpack -i modelo.glb -o salida.glb -c   (modelos)  ·  con -tc además comprime texturas a KTX2 (necesita toktx).
+  Para usarlos hay que subir meshopt_decoder.js y la carpeta basis/ de three.js; si me pasas los archivos ya comprimidos y esos decodificadores, lo conecto.
+
+
+== v35 ==
+- ARREGLO: la ficha del dinosaurio salía como un cuadro verde vacío (el precalentamiento de la v34 dejaba la textura en tamaño chico). Ahora se recrea si cambia el tamaño.
+- NUEVO · Modo realista: botón "🦖 Tamaño real" en la portada (arriba a la izquierda). Activado, TODOS los mundos muestran dinosaurios a su tamaño real
+  (Atacamatitan 9 m, Arackar 7 m, Gonkoken 3,8 m, Chilesaurus 3 m, Stegouros 1,9 m; salen de INFO en main.js) y solo 4 por mundo (3 grandes y 1 más joven), lo que ahorra GPU.
+  Desactivado, vuelve el estilo normal. Se recuerda entre visitas. Forzar por URL: ?real=1 / ?real=0.
+
+== v36: caché persistente (Service Worker) ==
+- sw.js guarda en el teléfono modelos, imágenes, librería, css y js. 2.ª visita: carga casi instantánea; las ya visitadas funcionan sin internet.
+- En la portada, con buena conexión (4G/WiFi, sin ahorro de datos), descarga en segundo plano los 5 modelos completos (~12 MB) para que los mundos abran rápido.
+- Si cambias un modelo o imagen, cambia su ?v=NN (ej. '?v=29' en main.js) o no se verá el nuevo. Para forzar todo: sube APP_VER en sw.js.
+- index.html siempre se pide primero a internet (ves las actualizaciones); si no hay red, usa la copia guardada.
+- Requiere subir sw.js a la MISMA carpeta que index.html, y https.
+
+== v37: mejoras visuales (de Dino Run) ==
+- Afilado inteligente + color final (saturación +8 %, contraste +5 %): se aplica sobre la imagen ya terminada, así que el cielo, la luz y los tonos quedan como antes.
+  Solo en calidad ALTA, y nunca en modo visor ni realidad virtual. ?post=0 lo apaga · ?post=1 lo fuerza en otras calidades.
+  Si la GPU da error al usarlo, se apaga solo (mensaje en la consola).
+- Sombras de nubes que cruzan el suelo (se apagan de noche y con lluvia). ?clouds=0 las apaga. No en calidad baja.
+- Ya existían en Huellas y no se duplicaron: rayos de sol y partículas brillantes (atmos), sombras de contacto bajo los dinosaurios (FX) y reflejos de entorno (realism.ibl).
+- No incluidos por pedido: bloom y niebla con altura.
+
+== v38: portada a pantalla completa y curva ==
+- Pantalla normal: la imagen home.jpg llena toda la pantalla (se ajusta al ancho y alto) y queda fija, sin girar la vista.
+- Visor: la imagen se dibuja curva (como una TV curva, ~150°) alrededor del jugador, para que los ojos no enfoquen lejos. Solo la imagen, sin fondo.
+- Cada dinosaurio camina en el lugar (sin desplazarse) y se reduce automáticamente para caber dentro de su casilla (mide los pasos Walk y Run).
+- ARREGLO: en el visor los marcos de selección aparecían todos encendidos (visible=null). Ahora solo el que miras.
+- Botón "Tamaño real" movido abajo a la izquierda. Caché: ?v=38, sw.js APP_VER 38.
+
+== v39 ==
+- Estilo prehistórico (piedra/tierra/ocre) en: pantalla de carga de mundo, botones HUD, título, calidad, carteles 3D y botones 3D (Volver, Hora, Lluvia).
+- Carteles 3D: el texto se auto-ajusta (ya no se corta en celular).
+- Portada: cámara fija (no gira con sensores), toque directo sobre la imagen -> Visor y Calidad funcionan en celular.
+- Colas: dinos más adelante del plano y sin recorte de frustum.
+- Sin pterosaurios. Lluvia: cielo, nubes, niebla, luz y exposición se oscurecen.
+- Cambia: index.html, css/style.css, js/main.js, sw.js (v39).
+- Texturas de dinosaurios: sin cambio (requiere re-texturizar los GLB con Tripo/Meshy).

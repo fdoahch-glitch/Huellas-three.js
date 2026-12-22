@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Huellas VR · Dinosaurios chilenos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1b3d2f">
+<link rel="stylesheet" href="css/style.css?v=39">
+<script src="lib/aframe.min.js"></script>
+<script src="js/main.js?v=39"></script>
+</head>
+<body>
+
+<div id="fadeBlk" style="position:fixed;inset:0;background:#000;opacity:1;transition:opacity 1.2s;pointer-events:none;z-index:50"></div>
+<a-scene id="scene"
+         vr-mode-ui="enabled: false"
+         device-orientation-permission-ui="enabled: true"
+         renderer="antialias: true; toneMapping: ACESFilmic; exposure: 1.7; maxCanvasWidth: 1920; maxCanvasHeight: 1080"
+         fog="type: exponential; color: #cfe3e6; density: 0.006"
+         cursor="rayOrigin: mouse"
+         raycaster="objects: .interactive; far: 80"
+         cardboard-stereo
+         locomotion walkguard keywalk gamepad
+         gaze-dwell realism visual perf fx sky-life daynight atmos forest3d mountains
+         loading-manager>
+
+  <!-- Cielo -->
+  <a-sky sky-gradient></a-sky>
+
+  <!-- Luces -->
+  <a-entity id="hemi" light="type: hemisphere"></a-entity>
+  <a-entity id="sun" light="type: directional" position="-12 22 10"></a-entity>
+
+  <!-- Suelo (se puede mirar para caminar) -->
+  <a-entity id="ground" class="interactive" ground-terrain></a-entity>
+
+  <!-- Marcador de destino -->
+  <a-entity id="marker" visible="false" rotation="-90 0 0"
+            geometry="primitive: ring; radiusInner: 0.28; radiusOuter: 0.4; segmentsTheta: 24"
+            material="color: #ffe27a; shader: flat; opacity: 0.9; transparent: true; depthTest: false"></a-entity>
+
+  <!-- Agua, cerros y flora (según el mundo) -->
+  <a-entity water></a-entity>
+  <a-entity hills></a-entity>
+  <a-entity volcano></a-entity>
+  <a-entity flora></a-entity>
+  <a-entity env-assets></a-entity>
+
+  <!-- Dinosaurios: los crea main.js desde la lista DINOS -->
+  <a-entity id="dinos"></a-entity>
+  <a-entity hub></a-entity>
+
+  <!-- Tarjeta de información compartida -->
+  <a-entity id="info" visible="false" panel="title: ; body: ; width: 3.4; aspect: 0.5"></a-entity>
+
+  <!-- Cartel de bienvenida -->
+  <a-entity id="welcome" position="0 2.1 -4.5"
+            panel="title: Huellas · Dinosaurios chilenos; body: Mira un punto del suelo para caminar hacia allá. Mira a un dinosaurio para conocerlo.; width: 4; aspect: 0.42; color: #1b5e3b"></a-entity>
+
+  <!-- Cámara -->
+  <a-entity id="rig" position="0 0 0">
+    <a-entity id="cam" camera="fov: 80; near: 0.1; far: 360" position="0 1.4 0"
+              look-controls="touchEnabled: true; magicWindowTrackingEnabled: true; pointerLockEnabled: false">
+    </a-entity>
+  </a-entity>
+</a-scene>
+
+<!-- Interfaz 2D -->
+<div id="loader">
+  <img id="loaderLogo" src="img/logo.png?v=30" alt="Huellas VR · Camina con dinosaurios">
+  <div class="card">
+    <h1>Huellas VR</h1>
+    <p class="sub">Dinosaurios chilenos en realidad virtual</p>
+    <div class="bar"><div id="barfill"></div></div>
+    <p id="loadtext">Cargando dinosaurios… 0 de 5</p>
+    <div id="startbtns" class="hidden">
+      <button id="btnExplore" class="primary">Explorar</button>
+      <button id="btnVisor">👓 Usar con visor</button>
+    </div>
+    <p class="tiny">Visor: celular horizontal dentro del casco. Mira un lugar del suelo 5 segundos para caminar hasta allá.</p>
+  </div>
+</div>
+
+<div id="hud" class="hidden">
+  <div class="title">Huellas VR</div>
+  <button id="btnReal" class="hidden">🦖 Tamaño real: NO</button>
+  <button id="btnVisor2">👓 Visor</button>
+  <div id="tools"><button id="btnHora" class="btnHora">☀️</button><button id="btnLluvia">🌧</button><button id="btnSonido">🔊</button><button id="btnCalidad" style="font-size:.6rem">⚙</button></div>
+  <div class="hint">Arrastra para mirar · toca el suelo para caminar · toca un dinosaurio</div>
+</div>
+
+<div id="rotate" class="hidden">
+  <div>
+    <div class="phone">📱</div>
+    <p>Gira el celular en horizontal<br>y colócalo en el visor</p>
+  </div>
+</div>
+
+<div id="sensorMsg" class="hidden">
+  <div class="box">
+    <div class="ico">📱↻</div>
+    <h2>Activa los sensores de movimiento</h2>
+    <p id="sensorWhy">Para mirar alrededor moviendo la cabeza, el navegador necesita permiso para usar los sensores del celular.</p>
+    <ol id="sensorSteps">
+      <li>Toca el <b>candado 🔒</b> (o el ícono ⓘ) junto a la dirección de la página.</li>
+      <li>Entra en <b>Permisos</b> o <b>Configuración del sitio</b>.</li>
+      <li>Busca <b>Sensores de movimiento</b> y elige <b>Permitir</b>.</li>
+      <li>Vuelve aquí y toca <b>Reintentar</b>.</li>
+    </ol>
+    <p class="small">En Chrome también: menú ⋮ → Configuración → Configuración de sitios → Sensores de movimiento → Permitir.</p>
+    <div class="btns"><button id="sensorRetry">🔄 Reintentar</button><button id="sensorSkip" class="sec">Seguir moviendo con el dedo</button></div>
+  </div>
+</div>
+<div id="exitHint" class="hidden">Toca 3 veces la pantalla para salir del visor</div>
+
+<script>
+// v36 · caché persistente: la 2.ª visita carga casi al instante y funciona sin internet
+if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }));
+</script>
+</body>
+</html>
