@@ -18,6 +18,17 @@ jobs:
         with: { node-version: 24, cache: npm, cache-dependency-path: app/package-lock.json }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
+      - name: Clave de firma
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "::warning::Falta el secreto ANDROID_KEYSTORE_B64. La APK se firma con una clave temporal y no se podrá instalar sobre la anterior."
+          else
+            mkdir -p "$HOME/.android"
+            echo "$KEYSTORE_B64" | base64 -d > "$HOME/.android/debug.keystore"
+            keytool -list -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey
+          fi
       - name: Proyecto Android
         working-directory: app
         run: |

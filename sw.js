@@ -1,9 +1,9 @@
-/* Huellas VR · v38 · caché persistente (Service Worker)
+/* Huellas VR · v40 · caché persistente (Service Worker)
    - "huellas-static": modelos, imágenes y librería. Se conserva entre versiones (no se vuelve a descargar).
      Si cambias un archivo, cambia su ?v= en main.js/index.html y se descargará el nuevo.
    - "huellas-app-N": index.html, css y js. Se renueva en cada versión (sube APP_VER). */
-const APP_VER = 39, APP = 'huellas-app-' + APP_VER, STATIC = 'huellas-static';
-const SHELL = ['./', 'index.html', 'css/style.css?v=39', 'js/main.js?v=39', 'lib/aframe.min.js', 'img/logo.png?v=30', 'img/home.jpg?v=30'];
+const APP_VER = 40, APP = 'huellas-app-' + APP_VER, STATIC = 'huellas-static';
+const SHELL = ['./', 'index.html', 'css/style.css?v=40', 'js/mundos.js?v=40', 'js/escenario.js?v=40', 'js/dinosaurios.js?v=40', 'js/controles.js?v=40', 'js/ambiente.js?v=40', 'lib/aframe.min.js', 'img/logo.png?v=30', 'img/home.jpg?v=30'];
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
@@ -20,7 +20,7 @@ self.addEventListener('activate', e => {
 });
 
 const isStatic = u => /\.(glb|jpg|jpeg|png|webp|woff2?|mp3|ogg)$/i.test(u.pathname) || /aframe\.min\.js$/.test(u.pathname);
-const put = async (name, req, res) => { try { if (res && res.ok && res.status === 200) await (await caches.open(name)).put(req, res.clone()); } catch (e) { } };   // si no hay espacio, se ignora
+const put = async (name, req, res) => { try { if (res && res.ok && res.status === 200) { const copia = res.clone(); await (await caches.open(name)).put(req, copia); } } catch (e) { } };   // si no hay espacio, se ignora
 
 self.addEventListener('fetch', e => {
   const req = e.request; if (req.method !== 'GET') return;
